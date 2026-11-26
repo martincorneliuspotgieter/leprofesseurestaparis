@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soutenance : Le professeur est à Paris — Martin Potgieter</title>
+  <!-- Tailwind CSS pour une mise en page fluide et responsive -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices Google Fonts exclusivement sans-serif : Inter et Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome pour les icônes académiques et ergonomiques -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Bibliothèque QRCode.js pour générer le QR Code vers le prototype sur la diapo finale -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    /* Configuration typographique et palette globale */
+    :root {
+      --navy-dark: #0f172a;
+      --navy-mid: #1e293b;
+      --slate-bg: #f8fafc;
+      --amber-accent: #f59e0b;
+      --amber-hover: #d97706;
+      --blue-academic: #1d4ed8;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--navy-dark);
+      color: #1e293b;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* Gestion des transitions entre diapositives */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(24px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      z-index: 10;
+    }
+
+    /* Barre de progression discrète tout en haut */
+    #progress-bar {
+      transition: width 0.3s ease;
+    }
+
+    /* Masquer les contrôles après inactivité en plein écran */
+    .controls-bar {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center bg-slate-950">
+
+  <!-- Conteneur principal adaptatif (ratio 16:9 optimisé pour la projection) -->
+  <main id="presentation-deck" class="relative w-full h-full max-w-[1600px] max-h-[900px] bg-white shadow-2xl overflow-hidden flex flex-col">
+
+    <!-- Barre de progression supérieure -->
+    <div class="w-full h-1.5 bg-slate-200 z-30">
+      <div id="progress-bar" class="h-full bg-amber-500" style="width: 10%;"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 1 : PAGE DE TITRE                                         -->
+    <!-- ===================================================================== -->
+    <section class="slide active bg-slate-900 text-white px-8 sm:px-16 md:px-24 justify-center" data-slide="1">
+      <div class="max-w-5xl">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-amber-400 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Université de Lettonie • Faculté des Sciences de l'Éducation et de la Psychologie</span>
+        </div>
+
+        <p class="text-slate-300 text-base sm:text-lg font-medium mb-4">
+          Programme de développement des compétences professionnelles — <em>Professeur de deuxième langue étrangère (français)</em>
+        </p>
+
+        <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6">
+          Conception de matériel supplémentaire pour un cours facultatif de français au collège
+        </h1>
+
+        <p class="text-lg sm:text-2xl text-amber-400 font-medium mb-8">
+          Défis, exigences et proposition d'un support : jeu de glisser-déposer basé sur une bande dessinée
+        </p>
+
+        <div class="w-20 h-1.5 bg-amber-500 rounded-full mb-8"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 text-slate-300 text-base sm:text-lg">
+          <div>
+            <span class="text-slate-400">Auteur :</span> <strong class="text-white">Martin Potgieter</strong>
+          </div>
+          <div class="px-4 py-1 rounded-lg bg-slate-800 text-slate-200 font-semibold">
+            Travail final • 2026
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 2 : CONTEXTE ET PROBLÉMATIQUE                              -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-slate-50 px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="2">
+      <header class="mb-8">
+        <span class="text-blue-700 font-bold text-sm uppercase tracking-widest">01 • Contexte du terrain</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Un cadre contraint pour de grands débutants</h2>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Carte chiffre clé -->
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-8 sm:p-10 shadow-lg flex flex-col items-center text-center">
+          <span class="text-6xl sm:text-8xl font-extrabold text-amber-400 tracking-tight mb-3">40 min</span>
+          <p class="text-xl sm:text-2xl font-bold mb-2">Une fois par semaine</p>
+          <p class="text-slate-300 text-base">Cours facultatif sans note ni travail imposé à la maison</p>
+        </div>
+
+        <!-- Points clés -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-start gap-5">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Public cible : 11 à 13 ans</h3>
+              <p class="text-slate-600 text-base sm:text-lg mt-1">Élèves lettons débutant le français comme deuxième langue étrangère.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-start gap-5">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Oubli entre deux séances</h3>
+              <p class="text-slate-600 text-base sm:text-lg mt-1">Rétention très faible des 10+ nouveaux mots vus chaque semaine.</p>
+            </div>
+          </div>
+
+          <div class="bg-blue-700 text-white p-6 rounded-2xl shadow-md flex items-start gap-5">
+            <div class="w-12 h-12 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold uppercase tracking-wider text-amber-300">Problématique</h3>
+              <p class="text-white text-base sm:text-lg font-medium mt-1">Comment consolider le lexique et abaisser le filtre affectif hors de la classe ?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 3 : LES 4 DÉFIS PÉDAGOGIQUES & CADRE THÉORIQUE            -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-white px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="3">
+      <header class="mb-8">
+        <span class="text-blue-700 font-bold text-sm uppercase tracking-widest">02 • Ancrage scientifique</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Les 4 défis pédagogiques et leurs fondements</h2>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <!-- Défi 1 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">1. Oubli rapide</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              <strong>74,6 %</strong> d'oubli après 7 jours sans réactivation (Ebbinghaus, 1885) ; nécessité d'une répétition espacée (Nation, 2001).
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-amber-700">Mémorisation</span>
+        </div>
+
+        <!-- Défi 2 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-blue-700 text-white font-bold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-ear-listen"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">2. Input / Output</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Respecter la <strong>période silencieuse</strong> et abaisser le <strong>filtre affectif</strong> chez les 11–13 ans (Krashen, 1982).
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-blue-700">Réception</span>
+        </div>
+
+        <!-- Défi 3 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-spell-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">3. Transfert L1</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Letton <strong>transparent</strong> vs français <strong>opaque</strong> (Ziegler &amp; Goswami, 2005) &rarr; <em>reading-while-listening</em> (Brown et al., 2008).
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-amber-700">Phonétique &amp; Graphie</span>
+        </div>
+
+        <!-- Défi 4 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-blue-700 text-white font-bold flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">4. Motivation</h3>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Motivation souvent extrinsèque (Ryan &amp; Deci, 2000) &rarr; attrait de la <strong>BD</strong> et de la <em>narrow reading</em> (Krashen, 2004).
+            </p>
+          </div>
+          <span class="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-blue-700">Engagement ludique</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 4 : CAHIER DES CHARGES                                    -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-slate-50 px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="4">
+      <header class="mb-6">
+        <span class="text-blue-700 font-bold text-sm uppercase tracking-widest">03 • Cahier des charges</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">De la théorie aux choix de conception</h2>
+      </header>
+
+      <div class="flex-1 flex items-center">
+        <div class="w-full overflow-hidden rounded-2xl shadow-md border border-slate-200 bg-white">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-sm sm:text-base uppercase tracking-wider">
+                <th class="py-4 px-6 w-1/4">Défi</th>
+                <th class="py-4 px-6 w-3/8">Critère retenu</th>
+                <th class="py-4 px-6 w-3/8">Réponse du prototype</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-base sm:text-lg">
+              <tr class="hover:bg-slate-50">
+                <td class="py-5 px-6 font-bold text-slate-900">1. Oubli hebdomadaire</td>
+                <td class="py-5 px-6 text-slate-600">Contacts fréquents après la leçon</td>
+                <td class="py-5 px-6 font-semibold text-blue-700">1 épisode court par jour pendant 6 jours</td>
+              </tr>
+              <tr class="bg-slate-50/60 hover:bg-slate-50">
+                <td class="py-5 px-6 font-bold text-slate-900">2. Input / Output</td>
+                <td class="py-5 px-6 text-slate-600">Input hors classe sans production forcée</td>
+                <td class="py-5 px-6 font-semibold text-blue-700">Reconnaissance lexicale par glisser-déposer</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-5 px-6 font-bold text-slate-900">3. Son et graphie</td>
+                <td class="py-5 px-6 text-slate-600">Entendre et voir le mot simultanément</td>
+                <td class="py-5 px-6 font-semibold text-blue-700">Audio auto par case + sélection du mot écrit</td>
+              </tr>
+              <tr class="bg-slate-50/60 hover:bg-slate-50">
+                <td class="py-5 px-6 font-bold text-slate-900">4. Attractivité</td>
+                <td class="py-5 px-6 text-slate-600">Divertir avec un lexique restreint</td>
+                <td class="py-5 px-6 font-semibold text-blue-700">BD humoristique en 6 versions, zéro pénalité</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 5 : LE PROTOTYPE "LE PROFESSEUR EST À PARIS"              -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-white px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="5">
+      <header class="mb-8">
+        <span class="text-blue-700 font-bold text-sm uppercase tracking-widest">04 • Présentation du dispositif</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Prototype : <em>Le professeur est à Paris</em></h2>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Carte visuelle narrative -->
+        <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-8 flex flex-col justify-between h-full max-h-[420px]">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold text-sm mb-4">
+              6 épisodes web mobiles
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">
+              10+ mots clés issus d'<em>Adomania 1</em>
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-white rounded-lg border border-amber-300 text-slate-800 font-semibold text-sm">professeur</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-amber-300 text-slate-800 font-semibold text-sm">croissant</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-amber-300 text-slate-800 font-semibold text-sm">fromage</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-amber-300 text-slate-800 font-semibold text-sm">chocolat</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-amber-300 text-slate-800 font-semibold text-sm">téléphone</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-amber-300 text-slate-800 font-semibold text-sm">tour Eiffel</span>
+              <span class="px-3 py-1 bg-white rounded-lg border border-amber-300 text-slate-800 font-semibold text-sm">bus / taxi</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-amber-200 flex items-center gap-3 text-slate-800">
+            <i class="fa-solid fa-phone-volume text-amber-600 text-xl"></i>
+            <p class="text-sm font-bold italic">« Votre téléphone, monsieur le professeur ! »</p>
+          </div>
+        </div>
+
+        <!-- Points forts narratifs -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+            <h3 class="text-xl font-bold text-blue-700 mb-2">
+              <i class="fa-solid fa-masks-theater mr-2"></i>Variation des points de vue narratifs
+            </h3>
+            <p class="text-slate-700 text-base sm:text-lg">
+              Narrateur externe, le professeur, des mouettes, un réceptionniste et des collègues.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+            <h3 class="text-xl font-bold text-blue-700 mb-2">
+              <i class="fa-solid fa-layer-group mr-2"></i>Exposition grammaticale implicite
+            </h3>
+            <p class="text-slate-700 text-base sm:text-lg">
+              Emploi naturel des déterminants.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+            <h3 class="text-xl font-bold text-blue-700 mb-2">
+              <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Fil rouge et curiosité narrative
+            </h3>
+            <p class="text-slate-700 text-base sm:text-lg">
+              Question ouverte
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 6 : DÉMONSTRATION EN DIRECT (IFRAME INTERACTIF)           -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-slate-900 text-white px-6 sm:px-10 py-6" data-slide="6">
+      <!-- Barre d'outils de démonstration en haut de la slide -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3 bg-slate-800 px-4 py-2.5 rounded-xl border border-slate-700">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs uppercase tracking-wider">
+            <i class="fa-solid fa-play"></i> Démonstration en direct
+          </span>
+          <h2 class="text-base sm:text-lg font-bold text-white hidden md:block">
+            <em>Le professeur est à Paris</em>
+          </h2>
+        </div>
+
+        <!-- Sélecteur d'épisodes (1 à 6) + Recharger + Ouvrir externe -->
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="episode-selector" class="text-xs sm:text-sm text-slate-300 font-medium">Épisode :</label>
+          <select id="episode-selector" class="bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg border border-slate-600 focus:outline-none focus:border-amber-400 cursor-pointer">
+            <option value="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis1/">Épisode 1 (Narrateur)</option>
+            <option value="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis2/">Épisode 2 (Le professeur - Je)</option>
+            <option value="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis3/">Épisode 3 (Point de vue 3)</option>
+            <option value="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis4/">Épisode 4 (Les mouettes)</option>
+            <option value="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis5/">Épisode 5 (À l'hôtel)</option>
+            <option value="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis6/">Épisode 6 (Les collègues)</option>
+          </select>
+
+          <button id="reload-iframe-btn" type="button" title="Recharger l'épisode" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span class="hidden sm:inline">Recharger</span>
+          </button>
+
+          <a id="external-link-btn" href="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis1/" target="_blank" rel="noopener noreferrer" title="Ouvrir dans un nouvel onglet (secours)" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>Nouvel onglet</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Conteneur de l'iframe (occupe tout l'espace restant au-dessus de la barre de navigation) -->
+      <div class="flex-1 w-full bg-slate-950 rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl relative mb-10">
+        <iframe
+          id="demo-iframe"
+          src="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis1/"
+          title="Application interactive Le professeur est à Paris"
+          class="w-full h-full border-0"
+          allow="autoplay; fullscreen"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 7 : ERGONOMIE EN 4 TEMPS                                  -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-slate-50 px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="7">
+      <header class="mb-8">
+        <span class="text-blue-700 font-bold text-sm uppercase tracking-widest">05 • Fonctionnement ergonomique</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Séquence d'interaction en quatre temps par case</h2>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+        <!-- Étape 1 -->
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center text-center h-full justify-center">
+          <div class="w-16 h-16 rounded-full bg-blue-700 text-white text-2xl font-extrabold flex items-center justify-center mb-5 shadow">1</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Présentation &amp; Audio</h3>
+          <p class="text-slate-600 text-base">
+            Affichage de l'illustration et déclenchement <strong>automatique</strong> de l'enregistrement vocal.
+          </p>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center text-center h-full justify-center">
+          <div class="w-16 h-16 rounded-full bg-blue-700 text-white text-2xl font-extrabold flex items-center justify-center mb-5 shadow">2</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Manipulation tactile</h3>
+          <p class="text-slate-600 text-base">
+            <strong>Glisser-déposer</strong> ou double pression tactile avec distracteurs lexicaux.
+          </p>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center text-center h-full justify-center">
+          <div class="w-16 h-16 rounded-full bg-amber-500 text-slate-950 text-2xl font-extrabold flex items-center justify-center mb-5 shadow">3</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Retour immédiat</h3>
+          <p class="text-slate-600 text-base">
+            Cadre <strong>vert</strong> si correct ou secousse <strong>rouge</strong> sans score ni pénalité.
+          </p>
+        </div>
+
+        <!-- Étape 4 -->
+        <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center text-center h-full justify-center">
+          <div class="w-16 h-16 rounded-full bg-slate-900 text-white text-2xl font-extrabold flex items-center justify-center mb-5 shadow">4</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Transition fluide</h3>
+          <p class="text-slate-600 text-base">
+            Courte pause de lecture puis passage automatique à l'étape suivante.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 8 : CHAÎNE DE PRODUCTION HYBRIDE & TRANSPARENCE IA        -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-white px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="8">
+      <header class="mb-8">
+        <span class="text-blue-700 font-bold text-sm uppercase tracking-widest">06 • Méthodologie et transparence</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Une chaîne hybride : IA générative et pilotage humain</h2>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <!-- Colonne IA -->
+        <div class="bg-slate-900 text-white rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold">Outils d'IA générative</h3>
+                <p class="text-slate-400 text-sm">Google Gemini</p>
+              </div>
+            </div>
+
+            <ul class="space-y-4 text-slate-200 text-base sm:text-lg">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
+                <span><strong>Scénarios contraints :</strong> rédaction des 6 variantes autour des 10+ mots cibles.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
+                <span><strong>Illustrations :</strong> génération cohérente des planches de BD via Gemini.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-amber-400 mt-1.5"></i>
+                <span><strong>Développement web :</strong> code HTML/CSS/JS léger hébergé sur GitHub Pages.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 text-sm text-slate-400">
+            Coût financier direct nul • Gain de temps technique décisif
+          </div>
+        </div>
+
+        <!-- Colonne Enseignant -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900">Pilotage de l'enseignant</h3>
+                <p class="text-amber-800 text-sm font-medium">Contrôle didactique et vocal</p>
+              </div>
+            </div>
+
+            <ul class="space-y-4 text-slate-800 text-base sm:text-lg">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-microphone-lines text-amber-600 mt-1.5"></i>
+                <span><strong>Enregistrement vocal (MP3) :</strong> voix humaine naturelle, débit adapté aux débutants.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-pen-to-square text-amber-600 mt-1.5"></i>
+                <span><strong>Retouches graphiques :</strong> correction des coquilles et masquage des mots dans les bulles.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-compass text-amber-600 mt-1.5"></i>
+                <span><strong>Ingénierie pédagogique :</strong> alignement sur les besoins réels des élèves.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-amber-200 text-sm font-semibold text-amber-900">
+            L'IA exécute, l'enseignant conçoit et essaie de garantir la qualité linguistique
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 9 : BILAN CRITIQUE : POINTS FORTS & LIMITES               -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-slate-50 px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="9">
+      <header class="mb-8">
+        <span class="text-blue-700 font-bold text-sm uppercase tracking-widest">07 • Bilan critique</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Atouts et limites du prototype</h2>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <!-- Points forts -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border-t-4 border-emerald-600">
+          <h3 class="text-2xl font-bold text-emerald-700 mb-6 flex items-center gap-3">
+            <i class="fa-solid fa-circle-check"></i> Points forts
+          </h3>
+          <ul class="space-y-4 text-slate-700 text-base sm:text-lg">
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-600 mt-2.5 shrink-0"></span>
+              <span><strong>Accès immédiat :</strong> gratuit, mobile, sans inscription ni collecte de données.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-600 mt-2.5 shrink-0"></span>
+              <span><strong>Sécurité affective :</strong> absence de note ou de chronomètre dédramatise l'erreur.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-600 mt-2.5 shrink-0"></span>
+              <span><strong>Multimodalité :</strong> couplage simultané image, son naturel et graphie.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-600 mt-2.5 shrink-0"></span>
+              <span><strong>Variété narrative :</strong> réemploi motivant d'un bagage lexical limité.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Limites -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm border-t-4 border-amber-600">
+          <h3 class="text-2xl font-bold text-amber-700 mb-6 flex items-center gap-3">
+            <i class="fa-solid fa-triangle-exclamation"></i> Limites identifiées
+          </h3>
+          <ul class="space-y-4 text-slate-700 text-base sm:text-lg">
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-amber-600 mt-2.5 shrink-0"></span>
+              <span><strong>Mise à l'essai :</strong> bénéfices encore hypothétiques avant test en classe.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-amber-600 mt-2.5 shrink-0"></span>
+              <span><strong>Tâtonnement :</strong> résolution par essais-erreurs possible sans pénalité.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-amber-600 mt-2.5 shrink-0"></span>
+              <span><strong>Délai de lecture :</strong> transition auto de 900 ms jugée trop rapide.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-amber-600 mt-2.5 shrink-0"></span>
+              <span><strong>Clichés culturels :</strong> stéréotypes à nuancer.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVE 10 : PERSPECTIVES & CONCLUSION                            -->
+    <!-- ===================================================================== -->
+    <section class="slide bg-slate-900 text-white px-8 sm:px-16 md:px-20 py-10 sm:py-14" data-slide="10">
+      <header class="mb-6">
+        <span class="text-amber-400 font-bold text-sm uppercase tracking-widest">08 • Perspectives et conclusion</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Prochaines étapes et ouverture</h2>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-6">
+        <!-- 3 perspectives -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <div class="bg-slate-800/90 border border-slate-700 p-5 rounded-2xl flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-clipboard-question"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">1. Expérimentation en classe</h3>
+              <p class="text-slate-300 text-base">Déploiement hebdomadaire suivi d'un court questionnaire anonyme en letton.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/90 border border-slate-700 p-5 rounded-2xl flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-forward-step"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">2. Amélioration ergonomique</h3>
+              <p class="text-slate-300 text-base">Ajout d'un bouton manuel <em>« Suivant »</em> pour laisser le temps de relire la bulle.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/90 border border-slate-700 p-5 rounded-2xl flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">3. Suite narrative</h3>
+              <p class="text-slate-300 text-base">Révéler l'identité de l'appelant pour introduire l'unité lexicale suivante.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloc QR Code pour le jury -->
+        <div class="lg:col-span-4 bg-white text-slate-900 rounded-2xl p-6 flex flex-col items-center text-center shadow-xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">Tester sur mobile</span>
+          <div id="qrcode-container" class="p-3 bg-white rounded-xl border border-slate-200 mb-3"></div>
+          <p class="text-sm font-bold text-slate-900 mb-1">Épisode 1 en ligne</p>
+          <a href="https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis1/" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-700 underline break-all">
+            martincorneliuspotgieter.github.io/leprofesseurestaparis
+          </a>
+        </div>
+      </div>
+
+      <div class="text-center pt-2 border-t border-slate-800">
+        <p class="font-display text-xl sm:text-2xl font-bold text-amber-400">
+          Merci de votre attention — Place aux questions du jury
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BARRE DE NAVIGATION DISCRÈTE EN BAS DE L'ÉCRAN                       -->
+    <!-- ===================================================================== -->
+    <nav class="controls-bar absolute bottom-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 bg-slate-900/90 backdrop-blur-md text-white px-4 py-1.5 rounded-full border border-slate-700 shadow-lg">
+      <button id="prev-btn" type="button" title="Diapositive précédente (Flèche gauche)" class="w-8 h-8 rounded-full hover:bg-slate-700 flex items-center justify-center transition disabled:opacity-30 cursor-pointer">
+        <i class="fa-solid fa-chevron-left text-sm"></i>
+      </button>
+
+      <span id="slide-counter" class="text-xs sm:text-sm font-bold tracking-wider px-2 text-amber-400">
+        1 / 10
+      </span>
+
+      <button id="next-btn" type="button" title="Diapositive suivante (Flèche droite / Espace)" class="w-8 h-8 rounded-full hover:bg-slate-700 flex items-center justify-center transition disabled:opacity-30 cursor-pointer">
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </button>
+
+      <div class="w-px h-4 bg-slate-700 mx-1"></div>
+
+      <button id="fullscreen-btn" type="button" title="Mode plein écran (F)" class="w-8 h-8 rounded-full hover:bg-slate-700 flex items-center justify-center transition cursor-pointer">
+        <i id="fullscreen-icon" class="fa-solid fa-expand text-xs"></i>
+      </button>
+    </nav>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const slideCounter = document.getElementById('slide-counter');
+      const progressBar = document.getElementById('progress-bar');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      const fullscreenIcon = document.getElementById('fullscreen-icon');
+      const deck = document.getElementById('presentation-deck');
+
+      // Éléments de la démonstration en direct (Slide 6)
+      const episodeSelector = document.getElementById('episode-selector');
+      const reloadIframeBtn = document.getElementById('reload-iframe-btn');
+      const externalLinkBtn = document.getElementById('external-link-btn');
+      const demoIframe = document.getElementById('demo-iframe');
+
+      // Fonction d'affichage d'une diapositive donnée
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+
+        slides[currentSlide].classList.remove('active');
+        currentSlide = index;
+        slides[currentSlide].classList.add('active');
+
+        // Mise à jour du compteur et de la barre de progression
+        slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+        progressBar.style.width = `${progressPercent}%`;
+
+        // État des boutons
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+      }
+
+      // Navigation boutons
+      prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      // Navigation clavier (Flèches gauche/droite, Espace, F pour plein écran)
+      document.addEventListener('keydown', (e) => {
+        // Ne pas intercepter si l'utilisateur interagit avec le menu déroulant
+        if (document.activeElement === episodeSelector) return;
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentSlide - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        }
+      });
+
+      // Gestion du mode plein écran
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          deck.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) {
+          fullscreenIcon.classList.replace('fa-expand', 'fa-compress');
+        } else {
+          fullscreenIcon.classList.replace('fa-compress', 'fa-expand');
+        }
+      });
+
+      // Contrôles de l'iframe sur la diapositive 6
+      episodeSelector.addEventListener('change', (e) => {
+        const selectedUrl = e.target.value;
+        demoIframe.src = selectedUrl;
+        externalLinkBtn.href = selectedUrl;
+      });
+
+      reloadIframeBtn.addEventListener('click', () => {
+        const currentUrl = demoIframe.src;
+        demoIframe.src = '';
+        setTimeout(() => {
+          demoIframe.src = currentUrl;
+        }, 50);
+      });
+
+      // Génération du QR Code sur la diapositive 10
+      try {
+        new QRCode(document.getElementById('qrcode-container'), {
+          text: 'https://martincorneliuspotgieter.github.io/leprofesseurestaparis/leprofesseurestaparis1/',
+          width: 136,
+          height: 136,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch (err) {
+        console.warn('QR Code fallback:', err);
+      }
+
+      // Initialisation
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
